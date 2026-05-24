@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Richardson Extrapolation — Numerical Methods Calculator</title>
+  <meta name="description" content="Professional interactive calculator for Richardson Extrapolation (Numerical Differentiation). Includes mathematical derivation, two worked examples, convergence tableau, second derivative, and safe SymPy parsing." />
+  <meta name="author" content="PIT Finals 2026 — Numerical Methods" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  {% raw %}<script>
+    window.MathJax = {
+      tex: {
+        inlineMath:  [["\\(","\\)"]],
+        displayMath: [["\\[","\\]"]],
+        tags: "ams",
+        macros: { vb: ["\\mathbf{#1}",1] }
+      },
+      options: {
+        skipHtmlTags: ["script","noscript","style","textarea","pre"],
+        renderActions: { addMenu: [] }
+      },
+      startup: { typeset: true }
+    };
+  </script>{% endraw %}
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="nav-brand" aria-label="Richardson Extrapolation — Home">
+      <span aria-hidden="true">∂</span>
+      Richardson Extrapolation
+      <span class="badge">Topic 27</span>
+    </div>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="#home" aria-current="page">Home</a></li>
+      <li><a href="#discussion">Theory</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle"
+        title="Toggle dark / light mode" aria-label="Toggle colour theme">
+      </button>
+      <button id="hamburger" class="hamburger"
+        aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag" aria-label="Category">Numerical Differentiation · Topic 27</div>
+        <h1 id="hero-heading">Richardson<br/>Extrapolation</h1>
+        <p>
+          A sequence-acceleration technique that eliminates the leading error term of a
+          finite-difference approximation, lifting accuracy from
+          <strong style="color:#38bdf8">O(h²)</strong> to
+          <strong style="color:#a3e635">O(h⁴)</strong> — or even O(h⁸) via a full tableau.
+        </p>
